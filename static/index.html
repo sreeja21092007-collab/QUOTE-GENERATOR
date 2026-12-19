@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quote Generator — A little inspiration for every day</title>
+    <meta
+      name="description"
+      content="Fetch random inspirational quotes and keep your latest 10 unique favourites saved in SQLite."
+    />
+    <meta property="og:title" content="Quote Generator" />
+    <meta
+      property="og:description"
+      content="A calm editorial quote generator backed by Flask and SQLite."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="brand-lockup">
+            <svg
+              class="brand-icon"
+              width="28"
+              height="28"
+              viewBox="0 0 28 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M11.6 7.5C8.2 9.1 6.5 11.9 6.5 15.8V20.5H12.2V14.4H9.4C9.4 12.1 10.6 10.3 12.8 9.2L11.6 7.5ZM20.8 7.5C17.4 9.1 15.7 11.9 15.7 15.8V20.5H21.4V14.4H18.6C18.6 12.1 19.8 10.3 22 9.2L20.8 7.5Z"
+                fill="currentColor"
+              />
+            </svg>
+            <h1 class="site-title">Quote Generator</h1>
+          </div>
+          <p class="site-subtitle">A little inspiration for every day.</p>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="quote-section" aria-label="Featured Quote">
+          <div class="quote-card" id="quoteCard">
+            <span class="decorative-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="quote-welcome" id="quoteWelcome">
+              <p class="welcome-heading">Begin with a quiet thought</p>
+              <p class="welcome-copy">
+                Select New Quote below to draw a fresh quote and save it to your
+                personal collection.
+              </p>
+            </div>
+
+            <figure class="quote-display" id="quoteDisplay" hidden>
+              <blockquote class="quote-text" id="quoteText"></blockquote>
+              <div class="quote-rule" aria-hidden="true"></div>
+              <figcaption class="quote-author" id="quoteAuthor"></figcaption>
+            </figure>
+
+            <div
+              class="feedback-banner"
+              id="errorBanner"
+              role="alert"
+              aria-live="assertive"
+              hidden
+            >
+              <svg
+                class="feedback-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <p class="feedback-message" id="errorMessage"></p>
+            </div>
+
+            <div class="quote-actions">
+              <button
+                type="button"
+                class="primary-button"
+                id="newQuoteBtn"
+                aria-describedby="quoteSubtitleHint"
+              >
+                <span class="button-spinner" id="btnSpinner" aria-hidden="true" hidden></span>
+                <span class="button-label" id="btnLabel">New Quote</span>
+              </button>
+              <span class="action-hint" id="quoteSubtitleHint">
+                Unique quotes are saved automatically
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section class="history-section" aria-labelledby="historyHeading">
+          <div class="history-header">
+            <h2 class="history-title" id="historyHeading">Your Quote Collection</h2>
+            <p class="history-meta" id="historyCount">Loading saved quotes...</p>
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <svg
+              class="empty-icon"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+            <p class="empty-title">No quotes saved yet</p>
+            <p class="empty-copy">
+              Click New Quote above to fetch your first quote. The latest 10 unique
+              entries will remain here whenever you return.
+            </p>
+          </div>
+
+          <ol class="history-list" id="historyList" aria-live="polite"></ol>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p class="footer-text">
+          Quote Generator &middot; Personal archive of your latest 10 unique quotes
+        </p>
+      </footer>
+    </div>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
